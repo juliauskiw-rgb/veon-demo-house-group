@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import "../styles/site.css";
+import houses from "../houses.json";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/"); const b = `${B}img/`;
+const TEL = { href: "tel:+380674434333", t: "+38 (067) 443 43 33" };
+const NAV = [["#hero", "Будинки"], ["#price", "Ціна"], ["#factory", "Завод"], ["#trust", "Гарантії"], ["#built", "Збудовано"], ["#contacts", "Контакти"]];
+const PLANS = ["Vivyen", "Fernanda", "Mira", "Tamara", "Aliya"];
+const start = houses.findIndex((h) => h.n === "Vivyen"); const n = houses.length - 1;
+const marks: [number, number, boolean][] = []; for (const [m, opt] of [[24, false], [54, true], [75, false], [93, true], [115, false], [146, true], [170, false], [200, true], [303, false]] as [number, boolean][]) { marks.push([m === 115 ? start : houses.findIndex((h) => h.a === m), m, opt]); }
+const big = new Set(marks.map((m) => m[0]));
+const STD = ["Каркас зовнішніх і внутрішніх стін", "Міжповерхове перекриття", "Покрівля з водостоком", "Монтаж конструкцій", "Утеплення стін і покрівлі", "Звукоізоляція стін і перекриття", "Енергоефективні вікна", "Вхідні двері", "Оздоблення фасаду", "Електрика, вода й опалення, виведені до точок"];
+const COM = ["Гіпсокартон на стінах і стелях", "Стяжка підлоги 1-го поверху", "Звукоізоляційна підлога 2-го поверху", "Гідроізоляція санвузлів"];
+const MAX = ["Пофарбовані стіни та стелі", "Ламінат і плитка", "Внутрішні підвіконня", "Радіатори й котел", "Розетки, вимикачі, світильники", "Міжкімнатні двері"];
+const ld = { "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", name: "House Group", telephone: "+380674434333", email: "info@house-group.com.ua", address: { "@type": "PostalAddress", streetAddress: "вул. Стрийська, 338А", addressLocality: "Львів", addressCountry: "UA" }, sameAs: ["https://www.instagram.com/house_group.ua/", "https://www.facebook.com/lvivhousegroup/", "https://www.tiktok.com/@house_group_"] };
+const soon = "Розділ у розробці";
+---
+<Base lang="uk" title="Панельно-каркасні будинки під ключ, Львів | House Group" description="House Group виготовляє панельно-каркасні будинки на власному заводі у Львові: 54 проєкти від 24 до 303 м², монтаж конструкції за 1–2 дні, гарантія на каркас 20 років.">
+  <Fragment slot="head">
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
+    <style is:inline define:vars={{}} set:html={["sofia-sans-condensed|Sofia Sans Condensed|1 1000", "golos-text|Golos Text|400 900"].flatMap((x) => { const [f, name, w] = x.split("|"); return [["cyrillic", "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"], ["latin", "U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212"]].map(([s, u]) => `@font-face{font-family:"${name}";src:url(${B}fonts/${f}-${s}-wght-normal.woff2) format("woff2");font-weight:${w};font-display:swap;unicode-range:${u}}`); }).join("")}></style>
+    <link rel="preload" as="font" type="font/woff2" href={`${B}fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2`} crossorigin />
+    <link rel="preload" as="image" href={`${b}h-vivyen-900.webp`} imagesrcset={`${b}h-vivyen-560.webp 560w, ${b}h-vivyen-740.webp 740w, ${b}h-vivyen-900.webp 900w`} imagesizes="(max-width: 767px) 100vw, 56vw" fetchpriority="high" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="head" slot="header"><div class="wrap head__in">
+    <a class="head__logo" href="#top" aria-label="House Group, на початок сторінки"><img src={`${b}logo.png`} width="130" height="160" alt="House Group" /></a>
+    <nav aria-label="Головне меню">{NAV.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+    <a class="head__tel" href={TEL.href}>{TEL.t}</a>
+    <details class="menu"><summary>Меню</summary><div class="menu__panel">{NAV.map(([h, t]) => <a href={h}>{t}</a>)}<a href={TEL.href}>{TEL.t}</a></div></details>
+  </div></header>
+
+  <Section id="hero" rec="R-001,R-002,R-007,R-009,R-010" class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__side">
+        <h1>Панельно-каркасні будинки з власного заводу у Львові</h1>
+        <div class="pick">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="pick__area num"><span id="area">115</span><small>м²</small></p>
+            <div class="dim"></div>
+            <p class="pick__name">Будинок <span id="name">Vivyen</span></p>
+          </div>
+          <div class="pick__act"><a class="btn" href={TEL.href}>Дізнатися вартість</a><p class="muted">Розрахунок безкоштовний, без зобов’язань</p></div>
+        </div>
+      </div>
+      <div class="hero__pic">
+        <div class="view" id="view">
+          <img id="pic" src={`${b}h-vivyen-900.webp`} srcset={`${b}h-vivyen-560.webp 560w, ${b}h-vivyen-740.webp 740w, ${b}h-vivyen-900.webp 900w`} sizes="(max-width: 767px) 100vw, 56vw" width="900" height="600" alt="Візуалізація будинку Vivyen, 115 м²" fetchpriority="high" />
+          <img id="plan" class="plan" width="900" height="600" alt="" aria-hidden="true" />
+          <div class="swap" id="swap" role="group" aria-label="Що показати"><button type="button" data-v="0" aria-pressed="true">Будинок</button><button type="button" data-v="1" aria-pressed="false">План</button></div>
+        </div>
+        <p class="view__note" id="note">Візуалізація проєкту</p>
+      </div>
+    </div>
+    <div class="ruler"><div class="wrap ruler__in"><div class="ruler__row">
+      <button class="ruler__step" id="stepBack" type="button" aria-label="Менший будинок"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 3 6 10l7 7" /></svg></button>
+      <div class="ruler__scale">
+        <div class="ticks" aria-hidden="true">
+          {houses.map((_, i) => <i class:list={[{ big: big.has(i) }]} style={`left:${(i / n * 100).toFixed(2)}%;animation-delay:${i * 5}ms`}></i>)}
+          {marks.map(([i, m, o]) => <b class:list={[{ opt: o }]} style={`left:${(i / n * 100).toFixed(2)}%`}>{m}<span class="visually-hidden"> м²</span></b>)}
+        </div>
+        <input id="range" type="range" min="0" max={n} step="1" value={start} aria-label="Площа будинку, 54 проєкти" aria-valuetext="Vivyen, 115 м²" />
+      </div>
+      <button class="ruler__step" id="next" type="button" aria-label="Більший будинок"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m7 3 7 7-7 7" /></svg></button>
+    </div></div></div>
+  </Section>
+
+  <Section id="price" rec="R-003" class="price"><div class="wrap">
+    <h2>Ціна залежить від того, наскільки готовим ви хочете будинок</h2>
+    <p class="lead muted">Кожна комплектація містить усе з попередньої й додає своє.</p>
+    <div class="price__steps">
+      <div class="kit kit--base"><h3>Стандарт</h3><p class="num">від 400 <small>€/м²</small></p><div class="dim"></div><ul>{STD.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="kit"><h3>Комфорт</h3><p class="num">від 500 <small>€/м²</small></p><div class="dim"></div><p class="kit__plus">Стандарт і ще:</p><ul>{COM.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="kit"><h3>Максимум</h3><p class="num">від 700 <small>€/м²</small></p><div class="dim"></div><p class="kit__plus">Комфорт і ще:</p><ul>{MAX.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    <div class="extra"><h3>Рахуємо окремо</h3><p>Фундамент, доставку, сходи між поверхами, вентиляцію, димохід, автономну каналізацію та свердловину. Їхня ціна залежить від ділянки, відстані та ваших побажань, тому вона з’являється в кошторисі.</p></div>
+  </div></Section>
+
+  <Section id="factory" rec="R-004" class="factory">
+    <picture class="factory__pic"><source media="(max-width: 640px)" srcset={`${b}factory-m-640.webp`} width="640" height="700" /><img src={`${b}factory-1280.webp`} width="1280" height="640" loading="lazy" alt="Цех House Group: готові стінові панелі з вікнами, поруч працівник" /></picture>
+    <div class="wrap factory__body">
+      <div class="factory__top"><h2>Стіни вашого будинку роблять у цеху</h2><p>Панелі виготовляють під дахом, з вікнами й утепленням, і привозять на ділянку готовими. Якість контролює одна команда: від панелі до монтажу.</p></div>
+      <div class="time" data-reveal>
+        <div class="time__line"><p class="time__cap">3–4 місяці від договору</p><div class="dim"></div></div>
+        <ol><li><strong>Проєкт і договір</strong>Обираєте будинок із каталогу або змінюєте його під свою ділянку.</li><li><strong>Панелі на заводі</strong>Деревина проходить камерне сушіння, стіни збирають за вашим проєктом.</li><li><strong>Монтаж за 1–2 дні</strong>Кран ставить конструкцію на фундамент, далі йдуть покрівля та оздоблення.</li></ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="trust" rec="R-005" class="trust"><div class="wrap trust__grid">
+    <div><h2>Гарантія, оплата і договір</h2><div class="years" style="margin-top:clamp(2.5rem,5vw,4.5rem)"><span class="num">20</span><p>років гарантії на каркас</p></div></div>
+    <dl>
+      <div><dt>Оплата</dt><dd>60% на початку, 40% після завершення будівництва.</dd></div>
+      <div><dt>Документ</dt><dd>Офіційний договір після погодження всіх деталей проєкту.</dd></div>
+      <div><dt>Екскурсія</dt><dd>Можна приїхати на виробництво та подивитися готові об’єкти. Про час домовляються телефоном.</dd></div>
+      <div><dt>Утеплювач</dt><dd>Мінеральна вата.</dd></div>
+    </dl>
+    <div class="warm"><h3>Стінова панель тримає тепло на 67% краще, ніж вимагає норма</h3>
+      <div class="warm__row"><div><span class="num">3,3</span><div class="dim warm__a"></div><p class="muted">вимога ДБН В.2.6-31:2016</p></div><div><span class="num">5,51</span><div class="dim warm__b"></div><p>панель House Group, (м²·К)/Вт</p></div></div>
+    </div>
+  </div></Section>
+
+  <Section id="built" rec="R-006" class="built"><div class="wrap">
+    <h2>Як виглядають готові будинки</h2><p class="lead muted">Знімки з фотогалереї House Group.</p>
+    <div class="built__grid">
+      <figure class="built__a"><img src={`${b}b1-1080.webp`} srcset={`${b}b1-640.webp 640w, ${b}b1-1080.webp 1080w`} sizes="(max-width: 767px) 92vw, 55vw" width="1080" height="760" loading="lazy" alt="Білий двоповерховий будинок із темним дахом і балконом" /><figcaption>Два поверхи з балконом</figcaption></figure>
+      <figure class="built__b"><img src={`${b}b2-546.webp`} width="546" height="338" loading="lazy" alt="Будинок із мансардою, терасою та кам’яним підмурівком" /><figcaption>Мансарда й тераса</figcaption></figure>
+      <figure class="built__c"><img src={`${b}b3-465.webp`} width="465" height="290" loading="lazy" alt="Одноповерховий будинок із гаражем і дерев’яним оздобленням фасаду" /><figcaption>Один поверх із гаражем</figcaption></figure>
+    </div>
+  </div></Section>
+
+  <Section id="contacts" rec="R-008" class="contacts"><div class="edge" aria-hidden="true"></div><div class="wrap contacts__main">
+    <div><h2>Скажіть площу, і ми порахуємо ваш будинок</h2><a class="bigtel" href={TEL.href}>{TEL.t}</a><div class="contacts__more"><a class="link" href="tel:+380671571557">+38 (067) 157 15 57</a><a class="link" href="mailto:info@house-group.com.ua">info@house-group.com.ua</a></div></div>
+    <dl>
+      <div><dt>Офіс</dt><dd>Львів, вул. Стрийська, 338А</dd></div>
+      <div><dt>Години роботи</dt><dd>Понеділок–п’ятниця, 09:00–18:00<br />Субота за домовленістю</dd></div>
+      <div><dt>Представники й партнери</dt><dd>Тернопіль, Фонтанка (Одеська область), Відень, <span style="white-space:nowrap">Льорет-де-Мар</span></dd></div>
+    </dl>
+  </div></Section>
+
+  <footer class="contacts" slot="footer"><div class="wrap foot"><div class="foot__in">
+    <p>House Group, панельно-каркасні будинки</p>
+    <ul><li><a href="https://www.instagram.com/house_group.ua/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/lvivhousegroup/" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@house_group_" rel="noopener">TikTok</a></li><li><FutureLink note={soon}>Технологія</FutureLink></li><li><FutureLink note={soon}>Блог</FutureLink></li><li><FutureLink note={soon}>English</FutureLink></li></ul>
+  </div></div></footer>
+  <a class="callbar" slot="footer" href={TEL.href}>Зателефонувати в House Group</a>
+
+  <script is:inline define:vars={{ houses, b, PLANS }}>
+    const $ = (i) => document.getElementById(i), range = $("range"), view = $("view"), plan = $("plan"), swap = $("swap"), still = matchMedia("(prefers-reduced-motion: reduce)");
+    let cur = +range.value, pic = $("pic"), want = cur;
+    const key = (i) => houses[i].n.toLowerCase(), set = (i) => `${b}h-${key(i)}-560.webp 560w, ${b}h-${key(i)}-900.webp 900w`, sizes = pic.sizes;
+    const load = (i) => { const im = new Image(900, 600); im.sizes = sizes; im.srcset = set(i); im.src = `${b}h-${key(i)}-900.webp`; return im; };
+    const showPlan = (v) => { if (v && !plan.src.includes(`p-${key(cur)}-`)) { plan.srcset = `${b}p-${key(cur)}-560.webp 560w, ${b}p-${key(cur)}-900.webp 900w`; plan.sizes = sizes; plan.src = `${b}p-${key(cur)}-900.webp`; } view.dataset.plan = v ? 1 : 0; $("note").textContent = v ? "Поверхові плани, розміри в сантиметрах" : "Візуалізація проєкту"; plan.setAttribute("aria-hidden", v ? "false" : "true"); plan.alt = v ? `План будинку ${houses[cur].n}` : ""; swap.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "1") === !!v))); };
+    const go = (i) => {
+      i = Math.max(0, Math.min(houses.length - 1, i)); if (i === cur) return; const dir = i > cur ? "in-r" : "in-l"; want = cur = i; const h = houses[i];
+      range.value = i; range.setAttribute("aria-valuetext", `${h.n}, ${h.a} м²`); $("area").textContent = h.a; $("name").textContent = h.n; $("stepBack").disabled = i === 0; $("next").disabled = i === houses.length - 1;
+      showPlan(false); swap.hidden = !PLANS.includes(h.n);
+      const im = load(i); im.alt = `Візуалізація будинку ${h.n}, ${h.a} м²`;
+      im.decode().catch(() => {}).then(() => { if (want !== i) return; if (!still.matches) im.className = dir; view.insertBefore(im, plan); const old = pic; pic = im; setTimeout(() => old.remove(), 450); [i - 1, i + 1].forEach((k) => houses[k] && load(k)); });
+    };
+    range.addEventListener("input", () => go(+range.value)); $("stepBack").addEventListener("click", () => go(cur - 1)); $("next").addEventListener("click", () => go(cur + 1));
+    swap.addEventListener("click", (e) => { const t = e.target.closest("button"); if (t) showPlan(t.dataset.v === "1"); });
+    const menu = document.querySelector(".menu"); menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; }); addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  </script>
+</Base>
